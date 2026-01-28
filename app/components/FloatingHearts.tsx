@@ -25,9 +25,11 @@ function mulberry32(seed: number) {
 export function FloatingHearts({
   count = 14,
   seed = 14,
+  speed = 1,
 }: {
   count?: number;
   seed?: number;
+  speed?: number;
 }) {
   const hearts = useMemo<Heart[]>(() => {
     const rnd = mulberry32(seed);
@@ -35,20 +37,20 @@ export function FloatingHearts({
     for (let i = 0; i < count; i += 1) {
       const x = Math.round(rnd() * 1000) / 10; // 0..100%
       const delay = Math.round(rnd() * 900) / 100; // 0..9s
-      const dur = 8 + rnd() * 7; // 8..15s
+      const dur = (8 + rnd() * 7) / speed;
       const size = 16 + rnd() * 18; // 16..34px
       const glyph = GLYPHS[Math.floor(rnd() * GLYPHS.length)];
       items.push({
         id: `${seed}-${i}`,
         x,
-        delay,
+        delay: delay / speed,
         dur,
         size,
         glyph,
       });
     }
     return items;
-  }, [count, seed]);
+  }, [count, seed, speed]);
 
   return (
     <div className="floating-hearts" aria-hidden="true">
@@ -72,4 +74,3 @@ export function FloatingHearts({
     </div>
   );
 }
-

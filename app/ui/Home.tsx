@@ -87,118 +87,104 @@ export default function Home() {
     <>
       {loading && <LoadingScreen onComplete={() => setLoading(false)} />}
       
-      <div className="val-bg relative min-h-screen overflow-hidden">
-        <FloatingHearts seed={11} />
+      <div className="bg-[#0a0a0a] relative min-h-screen overflow-hidden flex flex-col items-center justify-center">
+        {/* <FloatingHearts seed={11} /> */}
 
-        <main className="relative mx-auto flex min-h-screen w-full max-w-5xl flex-col items-center justify-center px-5 py-14">
-          <div className="val-card relative w-full max-w-3xl md:h-[80vh] rounded-3xl px-4 py-4 backdrop-blur sm:px-6 sm:py-5 flex flex-col">
-            <div className="absolute -top-3 left-6 rounded-full bg-white/70 px-3 py-1 text-xs font-semibold text-zinc-700 ring-1 ring-black/5">
-              💌 Valentine Proposal
-            </div>
+        <main className="relative flex flex-col items-center justify-center w-full max-w-4xl px-4 text-center">
+          {!accepted ? (
+            <>
+              {/* Proposal State */}
+              <div className="mb-8">
+                <div className="relative mx-auto aspect-square w-64 sm:w-80 rounded-2xl overflow-hidden shadow-2xl">
+                  <Image
+                    key={imageKey}
+                    src={currentImage}
+                    alt="Valentine's proposal"
+                    fill
+                    className="object-cover transition-opacity duration-300"
+                    priority={imageKey === 0}
+                    sizes="(max-width: 768px) 100vw, 320px"
+                  />
+                </div>
+              </div>
 
-            {/* Image display with fade animation */}
-            <div className="relative mx-auto aspect-square w-full max-w-70 sm:max-w-[320px] overflow-hidden rounded-2xl flex-shrink-0">
-              <Image
-                key={imageKey}
-                src={currentImage}
-                alt="Valentine's proposal"
-                fill
-                className="image-fade object-cover transition-none"
-                priority={imageKey === 0}
-                sizes="(max-width: 768px) 280px, 320px"
-              />
-            </div>
+              <h1 className="text-4xl md:text-6xl font-black text-pink-600 drop-shadow-sm tracking-tight mb-6">
+                 Will you be my valentine?
+              </h1>
+              
+              <div className="flex flex-col items-center justify-center gap-4 sm:flex-row sm:gap-8 mt-4">
+                <button
+                  type="button"
+                  onClick={() => setAccepted(true)}
+                  className="z-10 rounded-full bg-pink-600 px-10 py-4 text-xl font-bold text-white shadow-xl hover:bg-pink-500 hover:scale-110 transition-transform duration-200"
+                  style={{
+                    transform: `scale(${yesScale})`,
+                  }}
+                  aria-label="Yes"
+                >
+                  YES 💖
+                </button>
 
-          <div className="mt-6 text-center">
-            <h1 className="text-balance font-extrabold tracking-tight text-zinc-900 text-2xl md:text-3xl">
-              Mister Anonymous Stranger, will you be my valentine?
-            </h1>
-            <p className="mx-auto mt-3 text-pretty text-base text-zinc-700 max-w-xl">
-              I made this tiny website to ask you in the cutest way possible.
-            </p>
-          </div>
-
-          <div className="mt-8 flex flex-col items-center justify-center gap-4 sm:flex-row sm:gap-6">
-            <button
-              type="button"
-              onClick={() => setAccepted(true)}
-              className="val-soft-ring items-center justify-center rounded-full bg-pink-500 px-8 py-4 text-lg font-extrabold text-white shadow-lg shadow-pink-500/30 transition-transform duration-200 active:scale-95"
-              style={{
-                transform: `scale(${yesScale})`,
-              }}
-              aria-label="Yes"
-            >
-              YES 💖
-            </button>
-
-            <button
-              type="button"
-              onClick={handleNoClick}
-              className="max-w-[20ch] inline-flex items-center justify-center rounded-full bg-white/75 px-7 py-3.5 text-base font-bold text-zinc-900 ring-1 ring-black/10 backdrop-blur transition-all duration-200 hover:bg-white active:scale-95"
-              style={{
-                transform: `scale(${noScale})`,
-                position: noPosition.position,
-                top: noPosition.top,
-                left: noPosition.left,
-                zIndex: 50, // Ensure it floats above other things
-              }}
-              aria-label="No"
-              disabled={noScale <= 0.3}
-            >
-              {noLabel}
-            </button>
-          </div>
-
-          <div className="mt-6 text-center text-xs font-medium text-zinc-700/80">
-            Tip: clicking “No” makes “Yes” inresistable.
-          </div>
-        </div>
-      </main>
-
-      {accepted ? (
-        <div className="fixed inset-0 z-50 grid place-items-center bg-black/35 p-5 backdrop-blur-sm">
-          <div className="val-modal val-card w-full max-w-md rounded-3xl p-6 text-center sm:p-8">
-            <div className="relative mx-auto h-32 w-32">
-              <Image
-                src="/yes-image.gif"
-                alt="Celebration"
-                fill
-                className="object-contain"
-                unoptimized
-              />
-            </div>
-            <h2 className="mt-4 text-2xl font-extrabold tracking-tight text-zinc-900">
-              YAY!!! It’s a date 💞
-            </h2>
-            <p className="mt-2 text-pretty text-zinc-700">
-              You just made my whole week. Happy Valentine’s!
-            </p>
-
-            <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:justify-center">
-              <button
-                type="button"
-                className="inline-flex items-center justify-center rounded-full bg-pink-500 px-6 py-3 text-sm font-bold text-white shadow-lg shadow-pink-500/30 active:scale-95"
-                onClick={postAboutit}
-              >
-                Post about it! 🎉
-              </button>
-              <a
-                href="#"
-                className="inline-flex items-center justify-center rounded-full bg-white/75 px-6 py-3 text-sm font-bold text-zinc-900 ring-1 ring-black/10 active:scale-95"
-                onClick={(e) => {
-                  e.preventDefault();
-                  setNoClicks(0);
-                  setAccepted(false);
-                  setNoPosition({ top: "auto", left: "auto", position: "static" });
-                }}
-              >
-                Reset everything
-              </a>
-            </div>
-          </div>
-          <FloatingHearts seed={99} count={18} />
-        </div>
-      ) : null}
+                <button
+                  type="button"
+                  onClick={handleNoClick}
+                  className="z-10 rounded-full bg-white px-8 py-4 text-xl font-bold text-gray-800 shadow-md ring-1 ring-gray-200 hover:bg-gray-50 transition-all duration-200"
+                  style={{
+                    transform: `scale(${noScale})`,
+                    position: noPosition.position,
+                    top: noPosition.top,
+                    left: noPosition.left,
+                  }}
+                  aria-label="No"
+                  disabled={noScale <= 0.3}
+                >
+                  {noLabel}
+                </button>
+              </div>
+            </>
+          ) : (
+            <>
+              {/* Success State */}
+              <div className="animate-in fade-in zoom-in duration-500 flex flex-col items-center">
+                 <div className="relative w-64 h-64 sm:w-80 sm:h-80 mb-8">
+                  <Image
+                    src="/yes-image.gif"
+                    alt="Celebration"
+                    fill
+                    className="object-contain drop-shadow-2xl"
+                    unoptimized
+                  />
+                </div>
+                
+                <h2 className="text-4xl md:text-5xl font-black text-pink-600 mb-6 tracking-tight">
+                  YAY!!! It’s a date 💞
+                </h2>
+                
+                <div className="flex gap-4">
+                  <button
+                    type="button"
+                    className="rounded-full bg-pink-600 px-8 py-3 text-lg font-bold text-white shadow-lg hover:bg-pink-500 transition-transform hover:scale-105"
+                    onClick={postAboutit}
+                  >
+                    Post about it! 🎉
+                  </button>
+                  <button
+                    className="rounded-full bg-white px-8 py-3 text-lg font-bold text-gray-800 shadow-md ring-1 ring-gray-200 hover:bg-gray-50 transition-transform hover:scale-105"
+                    onClick={(e) => {
+                       e.preventDefault();
+                       setNoClicks(0);
+                       setAccepted(false);
+                       setNoPosition({ top: "auto", left: "auto", position: "static" });
+                    }}
+                  >
+                    Reset
+                  </button>
+                </div>
+              </div>
+              <FloatingHearts seed={99} count={20} />
+            </>
+          )}
+        </main>
       </div>
     </>
   );
